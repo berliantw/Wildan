@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cerdas Cermat Pintar Kelas 3</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Menu Utama -->
+    <div id="main-menu" class="screen active">
+        <div class="header">
+            <h1>🎓 Cerdas Cermat Pintar Kelas 3 🎓</h1>
+            <p class="subtitle">Belajar Sambil Bermain!</p>
+        </div>
+        <div class="menu-grid">
+            <button class="menu-btn math-btn" onclick="showScreen('math-mode')">
+                <span class="icon">➕</span>
+                <span class="label">Matematika</span>
+            </button>
+            <button class="menu-btn indo-btn" onclick="showScreen('indo-mode')">
+                <span class="icon">📝</span>
+                <span class="label">Bahasa Indonesia</span>
+            </button>
+            <button class="menu-btn ipa-btn" onclick="showScreen('ipa-mode')">
+                <span class="icon">🔬</span>
+                <span class="label">IPA</span>
+            </button>
+            <button class="menu-btn lomba-btn" onclick="showScreen('lomba-mode')">
+                <span class="icon">🏆</span>
+                <span class="label">Lomba Kelompok</span>
+            </button>
+            <button class="menu-btn score-btn" onclick="showScreen('score-board')">
+                <span class="icon">📊</span>
+                <span class="label">Papan Skor</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mode Matematika -->
+    <div id="math-mode" class="screen">
+        <div class="header">
+            <button class="back-btn" onclick="showScreen('main-menu')">← Kembali</button>
+            <h2>🧮 Matematika</h2>
+            <div class="score-display">Skor: <span id="math-score">0</span></div>
+        </div>
+        <div class="content">
+            <div class="question-box">
+                <h3 id="math-question">5 + 3 = ?</h3>
+            </div>
+            <div class="answers-grid">
+                <button class="answer-btn" onclick="checkMathAnswer(0)">8</button>
+                <button class="answer-btn" onclick="checkMathAnswer(1)">7</button>
+                <button class="answer-btn" onclick="checkMathAnswer(2)">9</button>
+                <button class="answer-btn" onclick="checkMathAnswer(3)">6</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mode Bahasa Indonesia (Susun Kata) -->
+    <div id="indo-mode" class="screen">
+        <div class="header">
+            <button class="back-btn" onclick="showScreen('main-menu')">← Kembali</button>
+            <h2>📝 Susun Kata</h2>
+            <div class="score-display">Skor: <span id="indo-score">0</span></div>
+        </div>
+        <div class="content">
+            <div class="question-box">
+                <h3 id="indo-hint">Susun huruf menjadi nama hewan!</h3>
+                <img id="indo-image" src="" alt="Petunjuk" style="max-width: 200px; margin: 20px auto; display: none;">
+            </div>
+            <div class="word-answer-box" id="answer-slots">
+                <!-- Slots akan diisi oleh JavaScript -->
+            </div>
+            <div class="letters-box" id="letter-tiles">
+                <!-- Huruf-huruf akan diisi oleh JavaScript -->
+            </div>
+            <div class="button-group">
+                <button class="action-btn check-btn" onclick="checkWord()">Cek Jawaban</button>
+                <button class="action-btn reset-btn" onclick="resetWord()">Ulang</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mode IPA Tebak Gambar -->
+    <div id="ipa-mode" class="screen">
+        <div class="header">
+            <button class="back-btn" onclick="showScreen('main-menu')">← Kembali</button>
+            <h2>🔬 IPA - Tebak Gambar</h2>
+            <div class="score-display">Skor: <span id="ipa-score">0</span></div>
+        </div>
+        <div class="content">
+            <div class="question-box">
+                <h3 id="ipa-question">Manakah bagian akar pada tumbuhan?</h3>
+            </div>
+            <div class="image-container" id="ipa-image-container">
+                <!-- Gambar dan area klik akan diisi oleh JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Mode Lomba Kelompok -->
+    <div id="lomba-mode" class="screen">
+        <div class="header">
+            <button class="back-btn" onclick="showScreen('main-menu')">← Kembali</button>
+            <h2>🏆 Lomba Kelompok</h2>
+        </div>
+        <div class="content">
+            <div class="question-box" id="lomba-question-box" style="display: none;">
+                <h3 id="lomba-question">Berapa hasil dari 7 × 8?</h3>
+                <div id="lomba-answer-section" style="display: none;">
+                    <div class="answers-grid">
+                        <button class="answer-btn" onclick="checkLombaAnswer(0)">56</button>
+                        <button class="answer-btn" onclick="checkLombaAnswer(1)">54</button>
+                        <button class="answer-btn" onclick="checkLombaAnswer(2)">48</button>
+                        <button class="answer-btn" onclick="checkLombaAnswer(3)">64</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="buzzer-section" id="buzzer-section">
+                <h3>Tekan tombol kelompok untuk menjawab!</h3>
+                <div class="buzzer-grid">
+                    <button class="buzzer-btn red-buzzer" onclick="buzzerPressed('red')">
+                        <span class="buzzer-label">Kelompok Merah</span>
+                    </button>
+                    <button class="buzzer-btn blue-buzzer" onclick="buzzerPressed('blue')">
+                        <span class="buzzer-label">Kelompok Biru</span>
+                    </button>
+                    <button class="buzzer-btn green-buzzer" onclick="buzzerPressed('green')">
+                        <span class="buzzer-label">Kelompok Hijau</span>
+                    </button>
+                    <button class="buzzer-btn yellow-buzzer" onclick="buzzerPressed('yellow')">
+                        <span class="buzzer-label">Kelompok Kuning</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="lomba-controls">
+                <button class="action-btn" onclick="startLombaQuestion()">Mulai Soal Baru</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Papan Skor -->
+    <div id="score-board" class="screen">
+        <div class="header">
+            <button class="back-btn" onclick="showScreen('main-menu')">← Kembali</button>
+            <h2>📊 Papan Skor</h2>
+        </div>
+        <div class="content">
+            <div class="scoreboard-grid">
+                <div class="score-card red-card">
+                    <h3>🔴 Kelompok Merah</h3>
+                    <div class="big-score" id="score-red">0</div>
+                </div>
+                <div class="score-card blue-card">
+                    <h3>🔵 Kelompok Biru</h3>
+                    <div class="big-score" id="score-blue">0</div>
+                </div>
+                <div class="score-card green-card">
+                    <h3>🟢 Kelompok Hijau</h3>
+                    <div class="big-score" id="score-green">0</div>
+                </div>
+                <div class="score-card yellow-card">
+                    <h3>🟡 Kelompok Kuning</h3>
+                    <div class="big-score" id="score-yellow">0</div>
+                </div>
+            </div>
+            <button class="action-btn reset-btn" onclick="resetAllScores()">Reset Semua Skor</button>
+        </div>
+    </div>
+
+    <!-- Modal Pop-up -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-icon" id="modal-icon">✅</div>
+            <h2 id="modal-message">Benar!</h2>
+            <button class="modal-btn" onclick="closeModal()">Lanjut</button>
+        </div>
+    </div>
+
+    <!-- Audio untuk efek suara -->
+    <audio id="correct-sound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBgoOEhYaHiImKi4yNjo+QkZKTlJWWl5iZmpucnZ6foKGio6SlpqeoqaqrrK2ur7CxsrO0tba3uLm6u7y9vr/AwcLDxMXGx8jJysvMzc7P0NHS09TV1tfY2drb3N3e3+Dh4uPk5ebn6Onq6+zt7u/w8fLz9PX29/j5+vv8/f7/AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5fYGFiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6e3x9fn+AgYKDhIWGh4iJiouMjY6PkJGSk5SVlpeYmZqbnJ2en6ChoqOkpaanqKmqq6ytrq+wsbKztLW2t7i5uru8vb6/wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t/g4eLj5OXm5+jp6uvs7e7v8PHy8/T19vf4+fr7/P3+/w==" type="audio/wav">
+    </audio>
+    <audio id="wrong-sound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAAB/fn18e3p5eHd2dXRzcnFwb25tbGtqaWhnZmVkY2JhYF9eXVxbWllYV1ZVVFNSUVBPTk1MS0pJSEdGRURDQkFAPz49PDs6OTg3NjU0MzIxMC8uLSwrKikoJyYlJCMiISAfHh0cGxoZGBcWFRQTEhEQDw4NDAsKCQgHBgUEAwIBAAABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fICEiIyQlJicoKSorLC0uLzAxMjM0NTY3ODk6Ozw9Pj9AQUJDREVGR0hJSktMTU5PUFFSU1RVVldYWVpbXF1eX2BhYmNkZWZnaGlqa2xtbm9wcXJzdHV2d3h5ent8fX5/gIGCg4SFhoeIiYqLjI2Oj5CRkpOUlZaXmJmam5ydnp+goaKjpKWmp6ipqqusra6vsLGys7S1tre4ubq7vL2+v8DBwsPExcbHyMnKy8zNzs/Q0dLT1NXW19jZ2tvc3d7f4OHi4+Tl5ufo6err7O3u7/Dx8vP09fb3+Pn6+/z9/v8=" type="audio/wav">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
